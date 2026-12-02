@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADHA — Prévia do novo site</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--line:#e8e8e8;--salmon:#ef7767;--muted:#6f6f6f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,Arial,sans-serif;font-size:14px;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 15px}
+.tag{display:inline-block;font:600 9px Roboto;letter-spacing:.4px;padding:2px 6px;border-radius:3px;vertical-align:middle;margin-left:6px;text-transform:uppercase}
+.tag.n{background:#e3f1e6;color:#1f6b33}.tag.c{background:#fdeedd;color:#9a5a12}
+body.tags-off .tag{display:none}
+/* alerta */
+.alerta{background:var(--salmon);color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;height:30px;display:flex;align-items:center}
+.alerta span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+.contador{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px}
+.contador b{color:var(--salmon);font-weight:600;letter-spacing:.5px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 15px;max-width:1200px;margin:0 auto}
+.hrow .l,.hrow .r{display:flex;gap:18px;align-items:center}.hrow .r{justify-content:flex-end}
+.ib{background:none;border:0;font-size:19px;position:relative;color:var(--ink)}
+.ib .bd{position:absolute;top:-7px;right:-9px;background:var(--ink);color:#fff;font-size:10px;border-radius:50%;width:17px;height:17px;display:grid;place-items:center}
+.logo img{height:30px}
+.menu{display:flex;justify-content:center;gap:28px;font-size:13px;font-weight:500;padding:4px 15px 12px;text-transform:uppercase}
+.menu>div{position:relative}.menu>div>a{display:block;padding:4px 0}
+.menu .dd{display:none;position:absolute;top:100%;left:-16px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:12px 16px;min-width:190px;box-shadow:0 8px 24px rgba(0,0,0,.08);text-transform:none;font-weight:400;z-index:5}
+.menu .dd a{display:block;padding:5px 0}.menu .dd a:hover{color:var(--salmon)}
+.menu>div:hover .dd{display:block}
+.busca{display:none;padding:0 15px 12px;max-width:1200px;margin:0 auto}.busca.on{display:block}
+.busca div{display:flex;border:1px solid var(--line);border-radius:5px}.busca input{flex:1;border:0;padding:11px;font:inherit;outline:0}.busca button{background:none;border:0;padding:0 14px;font-size:16px}
+/* banner */
+.hero{position:relative}.hero .sl{display:none}.hero .sl.on{display:block}
+.hero img{width:100%;height:auto}
+.hb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:0;width:38px;height:38px;border-radius:50%;font-size:20px}
+.hb.l{left:12px}.hb.r{right:12px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}.dots i.on{background:#fff}
+/* miniaturas */
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:22px 15px;max-width:1200px;margin:0 auto}
+.minis div{display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px}.minis b{font-size:22px;font-weight:400}
+.minis small{display:block;color:var(--muted);font-size:12px}
+/* titulos */
+.sec{padding:30px 0 10px}
+.tt{text-align:center;margin-bottom:18px}.tt h2{font-size:16.8px;font-weight:600;text-transform:uppercase}.tt p{color:var(--muted);font-size:13px;margin-top:4px}
+/* mosaico (categorias em destaque + CSS) */
+.mosaico{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.mosaico a{position:relative;overflow:hidden;border-radius:5px;aspect-ratio:1}.mosaico .big{grid-row:span 2}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.mosaico a:hover img{transform:scale(1.05)}
+.mosaico span{position:absolute;left:14px;bottom:12px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;padding:6px 12px;border-radius:5px;text-transform:uppercase}
+/* abas */
+.abas{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.abas button{border:1px solid var(--ink);background:#fff;padding:8px 16px;border-radius:5px;font-size:12px;font-weight:600;text-transform:uppercase}
+.abas button.on{background:var(--ink);color:#fff}
+/* carrossel de produtos */
+.rw{position:relative}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 45px)/4);gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.rail::-webkit-scrollbar{display:none}
+.ar{position:absolute;top:40%;border:0;background:none;font-size:26px;z-index:2;color:var(--ink)}.ar.l{left:-28px}.ar.r{right:-28px}
+.card{scroll-snap-align:start;border:1px solid var(--line);border-radius:5px;background:#fff;padding:10px;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:1;cursor:pointer;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;transition:opacity .35s}
+.card .ph img.b{opacity:0}.card .ph:hover img.b{opacity:1}.card .ph:hover img.a.has2{opacity:0}
+.card .hr{position:absolute;right:4px;bottom:4px;background:none;border:0;font-size:17px;color:var(--ink);z-index:2}
+.card .hr.on{color:var(--salmon)}
+.card h3{font-size:13px;font-weight:400;line-height:1.35;margin:10px 0 6px;min-height:36px;cursor:pointer}
+.card .pr{font-size:15px;font-weight:700}.card .pr s{font-weight:400;color:var(--muted);font-size:12px;margin-right:6px}
+.card .pc{font-size:12px;color:var(--muted);margin:2px 0 10px}
+.btn{background:#000;color:#fff;border:0;border-radius:5px;padding:11px 14px;font-size:13px;font-weight:600;text-transform:uppercase}
+.card .btn{margin-top:auto;width:100%}
+.vm{display:block;width:max-content;margin:18px auto 0}
+/* tendencias */
+.tend{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.tend a{border-radius:5px;overflow:hidden;display:block}.tend img{width:100%;aspect-ratio:11/15;object-fit:cover;transition:transform .5s}.tend a:hover img{transform:scale(1.04)}
+/* newsletter */
+.news{background:var(--salmon);color:var(--ink);padding:26px 0;margin-top:40px}
+.news h3{font-size:16px;font-weight:600}.news p{font-size:13px;margin:4px 0 12px}
+.news form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}
+.news input{border:0;border-radius:5px;padding:11px;font:inherit}.news button{background:#fff;border:0;border-radius:5px;padding:0 26px}
+footer{padding:30px 0 10px;font-size:13px}
+.fc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:10px}footer a,footer li{display:block;margin:7px 0;list-style:none}
+.pays{display:flex;gap:6px;flex-wrap:wrap}.pays span{border:1px solid var(--line);border-radius:4px;padding:3px 7px;font-size:11px;font-weight:600}
+.copy{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;text-align:center;font-size:11px;color:var(--muted)}
+.wpp{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:26px;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:center;justify-content:center;padding:14px}.ov.on{display:flex}
+.x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:24px;z-index:3;color:var(--ink)}
+.pop{background:#fff;display:grid;grid-template-columns:1fr 1fr;max-width:720px;width:100%;position:relative;border-radius:5px;overflow:hidden}
+.pop img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.pop .in{padding:30px 24px;display:flex;flex-direction:column;gap:9px;justify-content:center}
+.pop h3{font-size:22px;font-weight:600}.pop input{padding:11px;border:1px solid var(--line);border-radius:5px;font:inherit}
+.pop .cl{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:12px}
+.cupom{border:2px dashed var(--salmon);border-radius:5px;padding:12px;text-align:center;font-size:22px;font-weight:700;letter-spacing:4px;color:var(--salmon)}
+.qb{background:#fff;border-radius:5px;max-width:460px;width:100%;padding:24px;position:relative}
+.qb label{display:block;font-size:13px;margin:14px 0 6px}.qb select{width:100%;padding:9px;border:1px solid var(--line);border-radius:5px;font:inherit}
+.chip{display:inline-block;border:1px solid var(--ink);border-radius:20px;padding:4px 12px;font-size:12px}
+.qtd{display:flex;border:1px solid var(--line);border-radius:5px}.qtd button{background:none;border:0;width:40px;font-size:16px}.qtd span{flex:1;text-align:center;padding:9px}
+.notif{position:fixed;top:14px;right:14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.15);border-radius:5px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:12px;z-index:99;transform:translateX(130%);transition:.35s;max-width:320px}
+.notif.on{transform:none}.notif img{width:44px;height:44px;object-fit:contain}
+.cart{position:fixed;top:0;right:0;height:100%;width:min(330px,90vw);background:#fff;z-index:95;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;box-shadow:-4px 0 20px rgba(0,0,0,.1)}
+.cart.on{transform:none}
+.cart .hd{text-align:center;padding:14px;font-size:15px;position:relative;border-bottom:1px solid var(--line)}
+.cart .its{flex:1;overflow:auto;padding:10px 14px}
+.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.it img{width:56px;height:56px;object-fit:contain}
+.it .q{display:inline-flex;border:1px solid var(--line);border-radius:4px;margin-top:6px}.it .q button{background:none;border:0;width:24px}.it .q span{padding:2px 8px}
+.it .del{background:none;border:0;margin-left:auto;align-self:flex-start;color:var(--muted)}
+.sug{background:#f6f6f6;border-radius:5px;padding:12px;margin:12px 0;text-align:center}.sug b{font-size:15px}
+.sug .s{display:flex;gap:10px;align-items:center;text-align:left;margin-top:10px;font-size:12px}.sug img{width:60px;height:60px;object-fit:contain;background:#fff}
+.cart .ft{padding:12px 14px;border-top:1px solid var(--line);font-size:13px}
+.cart .ft .row{display:flex;border:1px solid var(--line);border-radius:5px;margin-bottom:8px}.cart .ft input{flex:1;border:0;padding:9px;font:inherit;outline:0}.cart .ft .row button{background:none;border:0;padding:0 12px;font-weight:600}
+.cart .tot{display:flex;justify-content:space-between;margin:6px 0 10px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:94;display:none}.scrim.on{display:block}
+/* produto */
+.pm{background:#fff;border-radius:5px;max-width:1000px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.pm .g{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:26px}
+.pm .gal img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--line);border-radius:5px}
+.pm .bc{font-size:12px;color:var(--muted);margin-bottom:8px}
+.pm h1{font-size:20px;font-weight:500;text-transform:uppercase;line-height:1.35}
+.pm .ref{font-size:12px;color:var(--muted);margin:4px 0 12px}
+.pm .pv{font-size:26px;font-weight:700}.pm .pp{font-size:13px;color:var(--muted);margin:3px 0 12px}
+.pm .cup{background:#fdf0ee;border-radius:5px;padding:9px 12px;font-size:13px;margin:12px 0}
+.pm .desc{font-size:13px;line-height:1.7;color:#333;margin-top:16px}
+.cj{border-top:1px solid var(--line);padding:22px 26px}
+.cj h2{font-size:16.8px;font-weight:600;text-transform:uppercase;margin-bottom:14px}
+.cjr{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.cji{border:1px solid var(--line);border-radius:5px;padding:10px;width:170px;font-size:12px;position:relative;display:flex;flex-direction:column}
+.cji img{width:100%;aspect-ratio:1;object-fit:contain}.cji.off{opacity:.45}
+.cji input{position:absolute;top:8px;left:8px;width:18px;height:18px;accent-color:#000}
+.cji .d{color:#1f7a3a;font-weight:600}
+.plus{align-self:center;font-size:22px;color:var(--muted)}
+.cjt{margin-left:auto;background:#f6f6f6;border-radius:5px;padding:16px;min-width:230px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cjt .o{text-decoration:line-through;color:var(--muted);font-size:13px}.cjt .n{font-size:22px;font-weight:700}.cjt small{color:#1f7a3a}
+
+.menu .pal{color:#d1121f!important;font-weight:700}
+.mnav>details.pal>summary{color:#d1121f;font-weight:700}
+.menu .mega2{display:none;grid-template-columns:1fr 1fr;gap:6px 36px;min-width:380px}
+.menu>div:hover .mega2{display:grid}
+.mega2 b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.mega2 .all{grid-column:span 2;border-top:1px solid var(--line);margin-top:6px;padding-top:8px!important;font-weight:600}
+.mnav details.sub{border:0;padding:6px 0 6px 10px}.mnav details.sub summary{font-size:12px;color:var(--muted)}
+.mnav details.sub a{padding-left:18px}
+/* mosaico arte */
+.mosaico a{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.mosaico a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55));transition:.4s}
+.mosaico a:hover::after{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.65))}
+.mosaico span{z-index:2;background:none!important;color:#fff!important;padding:0!important;left:22px!important;bottom:20px!important;font-weight:300!important;font-size:22px!important;letter-spacing:3px;text-transform:uppercase}
+.mosaico span em{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:2px;margin-top:8px;opacity:.9;border-bottom:1px solid #fff;width:max-content;padding-bottom:2px;transition:.3s}
+.mosaico a:hover span em{letter-spacing:4px}
+.mosaico .big span{font-size:42px!important;letter-spacing:6px}
+.mosaico .big small{position:absolute;z-index:2;top:20px;left:22px;color:#fff;font-size:11px;letter-spacing:3px;font-weight:600;background:rgba(239,119,103,.95);padding:6px 10px;border-radius:3px}
+/* atacado & revenda */
+.b2b{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:34px auto 0}
+.b2b a{display:flex;align-items:center;gap:16px;padding:22px 24px;border-radius:5px;color:#fff;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s}
+.b2b a:hover{transform:translateY(-2px)}
+.b2b .at{background:#121212}.b2b .rv{background:linear-gradient(120deg,#ef7767,#e9967a)}
+.b2b .ic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:24px;flex:none}
+.b2b h4{font-size:17px;font-weight:600;text-transform:uppercase;letter-spacing:1px}.b2b p{font-size:13px;opacity:.85;margin-top:3px}
+.b2b .go{margin-left:auto;border:1px solid rgba(255,255,255,.7);border-radius:5px;padding:9px 14px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill{position:fixed;right:80px;bottom:22px;z-index:75}
+.pill>button{background:#121212;color:#fff;border:0;border-radius:30px;padding:11px 18px;font-size:12px;font-weight:600;letter-spacing:.5px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.pill>button i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--salmon);animation:pl 1.8s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(239,119,103,.25)}}
+.pill .mn{position:absolute;right:0;bottom:52px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);width:250px;overflow:hidden;display:none}
+.pill.on .mn{display:block}
+.pill .mn a{display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}.pill .mn a:hover{background:#fdf0ee}
+.pill .mn b{display:block}.pill .mn small{color:var(--muted);font-size:11px}
+.pill .mn .ic{font-size:20px}
+.pill .cls{position:absolute;top:-8px;left:-8px;width:20px;height:20px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);font-size:12px;line-height:20px;padding:0}
+@media(max-width:860px){
+ .b2b{grid-template-columns:1fr;gap:10px}.b2b a{padding:16px}.b2b .ic{width:42px;height:42px;font-size:19px}.b2b h4{font-size:14px}.b2b p{font-size:12px}.b2b .go{display:none}
+ .pill{right:76px;bottom:24px}.pill>button{padding:9px 13px;font-size:11px}
+ .pill>button .lb{display:none}.pill>button::after{content:"Atacado";}
+ .mosaico span{font-size:16px!important;left:14px!important;bottom:14px!important}.mosaico .big span{font-size:28px!important}
+}
+
+/* === v3: sem corte no hover === */
+.mosaico img,.mosaico a:hover img,.tend img,.tend a:hover img{transform:none!important}
+/* tendências: 5 lado a lado, imagem inteira */
+.tend{grid-template-columns:repeat(5,1fr)!important;gap:14px!important;align-items:end}
+.tend a{overflow:visible!important;border-radius:0!important;transition:transform .35s,filter .35s}
+.tend img{aspect-ratio:auto!important;object-fit:contain!important;height:auto}
+.tend a:hover{transform:translateY(-6px);filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+/* mosaico editorial */
+.mosaico{gap:14px!important}
+.mosaico a{border-radius:6px!important;box-shadow:none!important}
+.mosaico a::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,0);z-index:2;transition:.4s;border-radius:3px;pointer-events:none}
+.mosaico a:hover::before{border-color:rgba(255,255,255,.85);inset:10px}
+.mosaico a::after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))!important}
+.mosaico a:hover::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.6))!important}
+.mosaico .nr{font-style:normal;position:absolute;z-index:2;top:22px;right:24px;color:#fff;font-size:12px;letter-spacing:3px;font-weight:300;opacity:.9}
+.mosaico span em{max-width:0;overflow:hidden;white-space:nowrap;border:0!important;opacity:0;transition:max-width .45s,opacity .45s,margin .45s!important;margin-top:0!important}
+.mosaico a:hover span em{max-width:160px;opacity:1;margin-top:8px!important;letter-spacing:2px!important}
+.mosaico span::after{content:"";display:block;width:28px;height:2px;background:var(--salmon);margin-top:8px;transition:width .4s}
+.mosaico a:hover span::after{width:56px}
+@media(max-width:860px){
+ .tend{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:42%!important;overflow-x:auto;padding:8px 2px 14px}
+ .mosaico span em{max-width:160px;opacity:1;margin-top:6px!important}
+ .mosaico .nr{top:14px;right:16px}
+}
+/* planejamento */
+.fab{position:fixed;left:14px;bottom:14px;z-index:80;display:flex;flex-direction:column;gap:6px}
+.fab button{border:0;border-radius:5px;padding:10px 14px;font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.fab .p{background:var(--ink);color:#fff}.fab .s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.plan{background:#fff;border-radius:5px;max-width:920px;width:100%;max-height:92vh;overflow:auto;padding:28px;position:relative;font-size:13px;line-height:1.6}
+.plan h2{font-size:22px;font-weight:600}.plan h3{margin:22px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.plan table{width:100%;border-collapse:collapse;font-size:12.5px}.plan td,.plan th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.plan th{background:#f6f6f6}
+.plan ul,.plan ol{padding-left:18px}
+/* menu mobile */
+.mnav{position:fixed;top:0;left:0;height:100%;width:min(300px,85vw);background:#fff;z-index:95;transform:translateX(-100%);transition:.3s;overflow:auto;padding:16px}
+.mnav.on{transform:none}
+.mnav details{border-bottom:1px solid var(--line);padding:12px 0}.mnav summary{list-style:none;display:flex;justify-content:space-between;font-weight:500;text-transform:uppercase;font-size:13px}
+.mnav summary::after{content:"+"}.mnav details[open] summary::after{content:"–"}.mnav details a{display:block;padding:7px 8px;font-size:13px}
+.burger{display:none}
+@media(max-width:860px){
+ .menu,.busca-d{display:none}.burger{display:block}
+ .logo img{height:24px}
+ .minis{grid-template-columns:1fr 1fr;row-gap:14px}
+ .mosaico{grid-template-columns:1fr 1fr}.mosaico .big{grid-column:span 2;grid-row:auto}
+ .rail{grid-auto-columns:calc((100% - 10px)/2);gap:10px}.ar{display:none}
+ .tend{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 10px)/2);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+ .tend a{scroll-snap-align:start}
+ .news form{grid-template-columns:1fr}.news button{padding:11px}
+ .fc{grid-template-columns:1fr 1fr}
+ .pop{grid-template-columns:1fr}.pop img{min-height:0;height:190px}
+ .pm .g{grid-template-columns:1fr;padding:16px}.cj{padding:16px}
+ .cji{width:calc(50% - 22px)}.plus{display:none}.cjt{width:100%;margin:0}
+ .card h3{font-size:12px}.card .btn{font-size:11px;padding:10px 6px}
+}
+</style>
+</head>
+<body>
+
+<div class="alerta"><span>Use o cupom RADHA10 e ganhe desconto na primeira compra • FRETE FIXO R$ 9,90 para o estado de SP • Use RADHA, seja RADHA! • Parcele em até 6x sem juros • Use o cupom RADHA10 e ganhe desconto na primeira compra • FRETE FIXO R$ 9,90 para o estado de SP</span></div>
+<div class="contador">Cupom <b>NATAL</b> válido por tempo limitado: <b id="cd">--</b> <span class="tag n">Nativo</span></div>
+
+<header>
+ <div class="hrow">
+  <div class="l"><button class="ib burger" onclick="mnav(1)">☰</button><button class="ib" onclick="tg('busca')" aria-label="Buscar">⌕</button></div>
+  <a class="logo" href="#"><img src="https://radhajoias.bwimg.com.br/radhajoias/template/logo.png" alt="RADHA"></a>
+  <div class="r"><button class="ib" onclick="toast('Minha conta / login')">👤</button><button class="ib" onclick="toast('Lista de desejos: '+fav.size+' item(ns)')">♡</button><button class="ib" onclick="openCart()">👜<span class="bd" id="cb">0</span></button></div>
+ </div>
+ <nav class="menu">
+  <div><a href="#">Todas as categorias</a><div class="dd"><a>Semijoias</a><a>Prata 925</a><a>Moissanite</a><a>Acessórios</a><a>Coleções</a></div></div>
+  <div><a href="#" class="pal">Paloma Bernardi</a><div class="dd mega2"><div><b>Semijoias</b><a>Anéis</a><a>Braceletes</a><a>Brincos</a><a>Colares</a><a>Conjuntos</a><a>Piercings</a><a>Pulseiras</a></div><div><b>Moissanite</b><a>Anéis</a><a>Braceletes</a><a>Brincos</a><a>Colares</a><a>Piercings</a><a>Pingentes</a><a>Pulseiras</a></div><a class="all">Ver toda a coleção →</a></div></div>
+  <div><a href="#">Semijoias</a><div class="dd"><a>Anéis</a><a>Brincos</a><a>Colares</a><a>Pulseiras</a><a>Piercings</a><a>Conjuntos</a></div></div>
+  <div><a href="#">Prata 925</a><div class="dd"><a>Anéis</a><a>Brincos</a><a>Colares</a><a>Pulseiras</a></div></div>
+  <div><a href="#">Moissanite</a><div class="dd"><a>Anéis</a><a>Brincos</a><a>Colares</a><a>Pulseiras</a><a>Piercings</a></div></div>
+  <div><a href="#">Acessórios</a></div>
+  <div><a href="#">Coleções</a><div class="dd"><a>Pedras Naturais - Nuances</a></div></div>
+ </nav>
+ <div class="busca" id="busca"><div><input placeholder="Buscar produtos" onkeydown="if(event.key==='Enter')toast('Abre a página de resultados')"><button>⌕</button></div></div>
+</header>
+
+<div class="mnav" id="mnav">
+ <button class="x" onclick="mnav(0)">×</button>
+ <img src="https://radhajoias.bwimg.com.br/radhajoias/template/logo.png" style="height:22px;margin:6px 0 14px" alt="">
+ <details class="pal"><summary>Paloma Bernardi</summary><details class="sub"><summary>Semijoias</summary><a>Anéis</a><a>Braceletes</a><a>Brincos</a><a>Colares</a><a>Conjuntos</a><a>Piercings</a><a>Pulseiras</a></details><details class="sub"><summary>Moissanite</summary><a>Anéis</a><a>Braceletes</a><a>Brincos</a><a>Colares</a><a>Piercings</a><a>Pingentes</a><a>Pulseiras</a></details><a>Ver toda a coleção</a></details>
+ <details><summary>Semijoias</summary><a>Anéis</a><a>Brincos</a><a>Colares</a><a>Pulseiras</a><a>Piercings</a><a>Conjuntos</a></details>
+ <details><summary>Prata 925</summary><a>Anéis</a><a>Brincos</a><a>Colares</a><a>Pulseiras</a></details>
+ <details><summary>Moissanite</summary><a>Anéis</a><a>Brincos</a><a>Colares</a><a>Pulseiras</a><a>Piercings</a></details>
+ <details><summary>Acessórios</summary><a>Ver tudo</a></details>
+ <details><summary>Coleções</summary><a>Pedras Naturais - Nuances</a></details>
+</div>
+<div class="scrim" id="scrim" onclick="closeSide()"></div>
+
+<div class="hero" id="hero"></div>
+
+<div class="minis">
+ <div><b>🚚</b><span>Frete fixo R$ 9,90<small>para o estado de SP</small></span></div>
+ <div><b>💳</b><span>Até 6x sem juros<small>no cartão</small></span></div>
+ <div><b>🎁</b><span>Cupom RADHA10<small>na primeira compra</small></span></div>
+ <div><b>🔒</b><span>Compra segura<small>site protegido</small></span></div>
+</div>
+
+<div class="wrap">
+ <section class="sec">
+  <div class="tt"><h2>Coleção Paloma Bernardi <span class="tag c">Código (já no ar)</span></h2></div>
+  <div class="rw"><button class="ar l" onclick="sc(this,-1)">‹</button><div class="rail" id="r-paloma"></div><button class="ar r" onclick="sc(this,1)">›</button></div>
+  <a class="btn vm" href="#">Ver mais</a>
+ </section>
+
+ <section class="sec">
+  <div class="tt"><h2>Busque por categoria <span class="tag n">Nativo</span><span class="tag c">+ CSS mosaico</span></h2></div>
+  <div class="mosaico" id="mosaico"></div>
+ </section>
+
+ <section class="sec">
+  <div class="abas" id="abas"><button data-t="new" class="on">Novidades</button><button data-t="best">Mais vendidos</button><button data-t="off">Ofertas</button></div>
+  <div class="tt" style="margin-top:-6px"><p><span class="tag n">Blocos nativos</span><span class="tag c">abas: código</span></p></div>
+  <div class="rw"><button class="ar l" onclick="sc(this,-1)">‹</button><div class="rail" id="r-abas"></div><button class="ar r" onclick="sc(this,1)">›</button></div>
+  <a class="btn vm" href="#">Ver mais</a>
+ </section>
+
+ <section class="sec">
+  <div class="tt"><h2>Descubra qual o seu estilo favorito <span class="tag n">Nativo: Tendências</span></h2></div>
+  <div class="tend" id="tend"></div>
+ </section>
+ <section class="sec" style="padding-top:10px">
+  <div class="tt"><h2>Venda Radha <span class="tag c">Código (custom.js)</span></h2><p>Para lojistas e revendedoras</p></div>
+  <div class="b2b">
+   <a class="at" href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20comprar%20no%20atacado%20da%20Radha." target="_blank"><span class="ic">📦</span><div><h4>Compre no atacado</h4><p>Preços especiais para lojistas. Fale com a gente.</p></div><span class="go">FALAR NO WHATSAPP</span></a>
+   <a class="rv" href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20ser%20revendedora%20Radha." target="_blank"><span class="ic">✦</span><div><h4>Seja revendedora</h4><p>Venda Radha e tenha renda extra com joias.</p></div><span class="go">QUERO REVENDER</span></a>
+  </div>
+ </section>
+</div>
+
+<div class="news"><div class="wrap">
+ <h3>Faça parte do grupo VIP <span class="tag n">Nativo</span></h3>
+ <p>Cadastre-se na nossa lista VIP e receba primeiro novidades, lançamentos e benefícios exclusivos.</p>
+ <form onsubmit="event.preventDefault();toast('Cadastro realizado!')"><input placeholder="Nome"><input placeholder="E-mail" type="email"><input placeholder="WhatsApp"><button>Enviar</button></form>
+</div></div>
+
+<footer><div class="wrap">
+ <div class="fc">
+  <div><h4>Institucional</h4><a>Quem Somos</a><a>Compra Segura</a><a>Como Comprar</a><a>Política de Privacidade</a><a>Política de Entrega</a><a>Política de Trocas e Devoluções</a></div>
+  <div><h4>Contato</h4><li>☎ 19 99989-9057</li><li>✆ 19 99681-0280</li><li>✉ radha@radhajoias.com</li><li>🕘 Segunda a Sexta das 8:30 às 18h</li><h4 style="margin-top:14px">Siga-nos</h4><a>Instagram</a></div>
+  <div><h4>Pague com</h4><div class="pays"><span>Mastercard</span><span>Visa</span><span>Elo</span><span>Amex</span><span>Pix</span></div><h4 style="margin-top:14px">Segurança</h4><span class="pays"><span>Google Safe Browsing</span></span></div>
+ </div>
+ <div class="copy">Copyright © 2026 - RADHA LTDA - Limeira - SP · Loja virtual criada com BW Commerce</div>
+</div></footer>
+
+<div class="pill" id="pill"><div class="mn"><a href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20comprar%20no%20atacado%20da%20Radha." target="_blank"><span class="ic">📦</span><span><b>Compre no atacado</b><small>Preços para lojistas</small></span></a><a href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20ser%20revendedora%20Radha." target="_blank"><span class="ic">✦</span><span><b>Seja revendedora</b><small>Renda extra com joias</small></span></a></div><button onclick="document.getElementById('pill').classList.toggle('on')"><i></i><span class="lb">Atacado &amp; Revenda</span></button><button class="cls" onclick="document.getElementById('pill').remove()" title="Fechar">×</button></div>
+<a class="wpp" onclick="toast('Abre o WhatsApp da Radha')">✆</a>
+<div class="fab"><button class="p" onclick="op('plan')">📋 PLANEJAMENTO</button><button class="s" onclick="op('pop')">Ver popup</button><button class="s" onclick="document.body.classList.toggle('tags-off')">Mostrar/ocultar etiquetas</button></div>
+
+<!-- popup (app Popup e Newsletter) -->
+<div class="ov" id="pop"><div class="pop">
+ <button class="x" onclick="cl('pop')">×</button>
+ <img src="https://radhajoias.bwimg.com.br/radhajoias/template/1776887393_moissanites-17882837185122.png" alt="">
+ <div class="in" id="popin">
+  <small style="color:var(--salmon);font-weight:600;letter-spacing:1px">BEM-VINDA À RADHA <span class="tag n">Nativo: app</span></small>
+  <h3>Ganhe desconto na sua primeira compra</h3>
+  <p style="font-size:13px;color:var(--muted)">Cadastre-se e receba seu cupom.</p>
+  <input placeholder="Nome"><input placeholder="E-mail"><input placeholder="Telefone">
+  <button class="btn" onclick="popOk()">Cadastrar</button>
+  <button class="cl" onclick="cl('pop')">Não, obrigada</button>
+ </div>
+</div></div>
+
+<!-- compra rapida -->
+<div class="ov" id="qb"><div class="qb" id="qbin"></div></div>
+<!-- produto + compre junto -->
+<div class="ov" id="pm"><div class="pm" id="pmin"></div></div>
+<!-- planejamento -->
+<div class="ov" id="plan"><div class="plan">
+ <button class="x" onclick="cl('plan')">×</button>
+ <h2>Novo site Radha: planejamento</h2>
+ <p style="color:var(--muted)">Prévia feita com o visual do tema BW Prime que já está no ar na Radha (mesma fonte, cores, cards, botões, carrinho e rodapé). Cada item foi conferido no painel da BW ou testado no site.<br><span class="tag n">Nativo</span> = configura no painel &nbsp; <span class="tag c">Código</span> = CSS/JS no tema, como o carrossel da Paloma</p>
+ <h3>Home</h3>
+ <table>
+  <tr><th>Item</th><th>Onde/como na BW</th><th>Tipo</th></tr>
+  <tr><td>Faixa rolando no topo</td><td>Layout › Alerta (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Faixa de cupom com contador</td><td>Layout › Cupom com Contador (data e hora final)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Popup de boas-vindas com cadastro e cupom</td><td>Aplicativos › Popup e Newsletter (imagem, nome/e-mail/telefone, tempo para abrir, mensagem final com o cupom)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Menu com submenus</td><td>Categorias + Layout › Menu de Categorias</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Banner rotativo (PC 1920×600 e celular 768×960)</td><td>Marketing › Banners (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Ícones de vantagens</td><td>Layout › Miniaturas (até 5)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Carrossel Coleção Paloma</td><td>custom.js (já no ar)</td><td><span class="tag c">Código</span></td></tr>
+  <tr><td>Mosaico de categorias clicável</td><td>Layout › Categorias em Destaque (já no ar em carrossel) + CSS mosaico, <b>testado no site</b></td><td><span class="tag n">Nativo</span><span class="tag c">CSS</span></td></tr>
+  <tr><td>Novidades / Mais vendidos / Ofertas</td><td>Layout › Produtos (blocos nativos)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Abas para trocar entre os blocos</td><td>JS no tema, <b>testado no site</b></td><td><span class="tag c">Código</span></td></tr>
+  <tr><td>Blocos de estilo (Moissanites, Best Sellers…)</td><td>Layout › Tendências (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Menu Paloma Bernardi com Semijoias e Moissanite separados por tipo (Anéis, Brincos…)</td><td>Categorias (já existem: colecao-paloma/semijoias/aneis etc.) + Menu de Categorias</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Bloco “Compre no atacado” e “Seja revendedora” na home</td><td>custom.js, abrindo o WhatsApp da Radha com mensagem pronta</td><td><span class="tag c">Código</span></td></tr>
+  <tr><td>Botão flutuante “Atacado &amp; Revenda” (pequeno, abre as 2 opções, pode ser fechado)</td><td>custom.js, ao lado do botão de WhatsApp que já existe</td><td><span class="tag c">Código</span></td></tr>
+  <tr><td>Grupo VIP e rodapé</td><td>Layout › Newsletter / Rodapé (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
+ </table>
+ <h3>Produto e carrinho</h3>
+ <table>
+  <tr><th>Item</th><th>Onde/como na BW</th><th>Tipo</th></tr>
+  <tr><td>Botão “Adicionar à sacola” no card + janela de compra rápida</td><td>Preferências › Produto (já ativo)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Trocar a foto ao passar o mouse / deslizar no celular</td><td>Preferências › Produto (ativar)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Aviso “Produto adicionado com sucesso”</td><td>Preferências › Carrinho (já ativo)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Carrinho lateral com “Você também pode gostar”, CEP e cupom</td><td>Minicarrinho do tema (já ativo)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Compre Junto com desconto</td><td>Cadastro do produto › Comprar Junto (peças + desconto de cada uma); Preferências › Compre Junto (já marcado, esconder esgotados)</td><td><span class="tag n">Nativo</span></td></tr>
+  <tr><td>Faixa de cupom na página do produto</td><td>Layout › Página do Produto</td><td><span class="tag n">Nativo</span></td></tr>
+ </table>
+ <h3>O que não entra (e o que dá para fazer)</h3>
+ <ul>
+  <li><b>Vídeos estilo reels da Cuff:</b> o app Stories precisa de código extra e os vídeos expiram. → Vídeo do YouTube na página do produto e vídeo como banner.</li>
+  <li><b>Texto digitado sobre banners:</b> banner é imagem. → Texto na arte da designer.</li>
+  <li><b>Depoimentos:</b> o bloco existe, mas só com depoimentos reais de clientes. → Fica desligado até ter.</li>
+  <li><b>Visual 100% idêntico:</b> o tema tem espaçamentos próprios. → Esta prévia já usa os estilos reais do tema; diferenças ficam em detalhes.</li>
+ </ul>
+ <h3>Ordem de execução</h3>
+ <ol>
+  <li>Definir as 5 categorias do mosaico, o cupom/data do contador e os produtos do Compre Junto.</li>
+  <li>Configurar popup, contador, miniaturas e preferências de produto.</li>
+  <li>Aplicar o CSS do mosaico e o JS das abas.</li>
+  <li>Cadastrar o Compre Junto nos produtos principais.</li>
+  <li>Testar no computador e no celular.</li>
+ </ol>
+</div></div>
+
+<div class="cart" id="cart">
+ <div class="hd">Meu Carrinho <span class="tag n">Nativo</span><button class="x" style="top:6px" onclick="closeSide()">×</button></div>
+ <div class="its" id="its"></div>
+ <div class="ft">
+  <div class="row"><input placeholder="Digite o CEP"><button onclick="toast('Calcula o frete')">Calcular</button></div>
+  <div class="row"><input placeholder="Cupom"><button onclick="toast('Aplica o cupom')">Aplicar</button></div>
+  <div class="tot"><span>Total</span><b id="tot">R$ 0,00</b></div>
+  <button class="btn" style="width:100%" onclick="toast('Vai para o checkout da BW')">Finalizar compra</button>
+  <p style="text-align:center;margin-top:8px;cursor:pointer" onclick="closeSide()">Continuar Comprando</p>
+ </div>
+</div>
+<div class="notif" id="notif"></div>
+
+<script>
+const IMG='https://radhajoias.bwimg.com.br/radhajoias/';
+const P=[
+ ['p1','Colar entrelaçado com zircônia - semijoias','colar-entrelacado-com-zirconia-semijoias-1796154354.8124.jpg',719.90],
+ ['p2','Colar pingente duplo redondo - semijoias','colar-pingente-duplo-redondo-semijoias-1794843333.2675.jpg',99.80],
+ ['p3','Brinco entrelaçado zircônia - semijoias','brinco-entrelacado-zirconia-semijoias-1796222335.0846.jpg',379.90],
+ ['p4','Brinco lapidação ilusion - semijoias','brinco-lapidacao-ilusion-semijoias-1791475217.348.jpg',49.90],
+ ['p5','Anel ajustável zircônia gota - semijoias','anel-ajustavel-zirconia-gota-1788287119.3195.jpg',79.90],
+ ['p6','Anel statement dourado fosco organic - semijoias','anel-statement-dour-fosco-organic-semijoias-1791567913.5241.jpg',195.00],
+ ['p7','Pulseira elo liso - semijoias','pulseira-elo-liso-1789154112.9268.jpg',289.90],
+ ['p8','Pulseira capri - semijoias','pulseira-capri-1789156512.9347.jpg',369.90],
+ ['p9','Piercing dourado croassan - semijoias','piercing-dourado-croassan-semijoias-1791899415.3112.jpg',98.00],
+ ['p10','Colar cordão baiano cravejado - semijoias','colar-cordao-baiano-cravejado-semijoias-1796220020.2745.jpg',999.90],
+ ['p11','Anel coração - prata 925 com moissanite','anel-coracao-moissanite-6-5x6-5mm-1788278714.5411.jpg',500.00],
+ ['p12','Anel íris - prata 925 com moissanite','anel-de-moissanite-prata-925-banho-de-ouro-1788278720.3479.jpg',602.00],
+ ['p13','Anel lady - prata 925 com moissanite','anel-lady-moissanite-1788278725.848.jpg',829.00],
+ ['p14','Anel solitário - prata 925 com moissanite','anel-solitario-5-mm-prata-925-com-moissanite-1788278718.4269.jpg',247.00],
+ ['p15','Brinco argola cinco fileiras meia cravação - prata 925 com moissanite','brinco-argola-13mm-cinco-fileiras-meia-cravacao-1-1mm-1788283515.8097.jpg',729.90],
+ ['p16','Pulseira ajustável com ponto de luz - prata 925 com moissanite','pulseira-ajustavel-com-ponto-de-luz-em-moissanite-1788299114.6421.jpg',229.80],
+ ['p17','Pulseira riviera quadrada pedra maior colorida - semijoias','pulseira-riviera-quadrada-pedra-maior-colorida-1788299413.193.jpg',198.00],
+ ['p18','Colar de cruz - prata 925 com moissanite','colar-de-cruz-2-5mm-prata925-c-moissanite-1788360612.658.jpg',399.80],
+ ['p19','Anel capri - prata 925 com moissanite','anel-moissanite-6x6-prata-925-1788278723.7624.jpg',627.00],
+ ['p20','Anel ponto de luz cravejado - prata 925 com moissanite','anel-ponto-de-luz-cravejado-4mm-prata925-c-moissanite-1788278724.0275.jpg',690.00],
+ ['p21','Anel duo orgânico e aparador - prata 925 com moissanite','anel-duo-organico-e-aparador-moissanite-1788278725.357.jpg',728.00]
+].map(([id,n,i,p])=>({id,n,i:IMG+'produtos/'+i,p}));
+const by=id=>P.find(x=>x.id===id);
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const fav=new Set(),cart={};let cjDesc=0;
+const CJ={p11:['p15','p18'],p14:['p16','p18'],p1:['p3','p6'],p10:['p15','p7'],p2:['p4','p5'],p13:['p15','p16'],def:['p3','p7']};
+const CJD=10;
+
+// banner
+const B=IMG+'banners/';
+const SL=[['image-1796145207.4751.jpg','image-1796145248.4338.jpg'],['bannersite-frete-fixo-desktop-1920x600-jpg-1795024372.2932.jpeg','banner-frete-fixo-mobile-vertical-768x960-jpg-1795024394.3166.jpeg'],['bannersite-nuances1920-600-jpg-1794317467.2675.jpeg','bannermobile-nuances768-960-jpg-1794317481.859.jpeg']];
+document.getElementById('hero').innerHTML=SL.map((s,i)=>`<picture class="sl"><source media="(max-width:860px)" srcset="${B+s[1]}"><img src="${B+s[0]}" alt=""></picture>`).join('')+'<button class="hb l" onclick="hs(-1)">‹</button><button class="hb r" onclick="hs(1)">›</button><div class="dots">'+SL.map((_,i)=>`<i onclick="hs(0,${i})"></i>`).join('')+'</div><span class="tag n" style="position:absolute;left:10px;top:10px">Nativo: Banners</span>';
+let hi=0;function hs(d,k){const s=[...document.querySelectorAll('#hero .sl')],t=[...document.querySelectorAll('#hero .dots i')];hi=k!==undefined?k:(hi+d+s.length)%s.length;s.forEach((e,i)=>e.classList.toggle('on',i===hi));t.forEach((e,i)=>e.classList.toggle('on',i===hi))}
+hs(0,0);setInterval(()=>hs(1),5000);
+
+// cards (estilo BW Prime)
+function card(p,off){const b=P[(P.indexOf(p)+7)%P.length];return `<div class="card"><div class="ph" onclick="openP('${p.id}')"><img class="a has2" src="${p.i}" alt=""><img class="b" src="${b.i}" alt=""><button class="hr ${fav.has(p.id)?'on':''}" onclick="event.stopPropagation();fv(this,'${p.id}')">${fav.has(p.id)?'♥':'♡'}</button></div><h3 onclick="openP('${p.id}')">${p.n}</h3><div class="pr">${off?`<s>${brl(p.p*1.2)}</s>`:''}${brl(p.p)}</div><div class="pc">Em até 3x de ${brl(p.p/3)}</div><button class="btn" onclick="qb('${p.id}')">Adicionar à sacola</button></div>`}
+const fill=(id,ids,off)=>document.getElementById(id).innerHTML=ids.map(i=>card(by(i),off)).join('');
+fill('r-paloma',['p1','p10','p3','p6','p8','p2','p17']);
+const AB={new:['p11','p12','p21','p13','p14','p19','p20'],best:['p20','p15','p16','p18','p1','p3','p7'],off:['p17','p6','p8','p5','p9','p4']};
+function aba(t){fill('r-abas',AB[t],t==='off');document.querySelectorAll('#abas button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('#abas button').forEach(b=>b.onclick=()=>aba(b.dataset.t));aba('new');
+
+// mosaico com as imagens reais das categorias em destaque
+const T=IMG+'template/1776887393_';
+document.getElementById('mosaico').innerHTML=[['1-17956074727596.png','Anéis','big'],['6-17956076076555.png','Brincos'],['4-17956075697927.png','Colares'],['5-17956075898212.png','Pulseiras'],['3-17956075489855.png','Braceletes']].map(([f,l,c],k)=>`<a class="${c||''}" onclick="toast('Abre a categoria ${l}')">${c?'<small>MAIS PROCURADOS</small>':''}<i class="nr">0${k+1}</i><img src="${T+f}" alt=""><span>${l}<em>VER PEÇAS →</em></span></a>`).join('');
+document.getElementById('tend').innerHTML=[['moissanites-17882837185122.png','Moissanite'],['best-sellers-17882840565377.png','Best Sellers'],['cla--ssicas-17882838430756.png','Clássicas'],['fashion-17882838839992.png','Fashion'],['prata-925-17882840857224.png','Prata 925']].map(([f,l])=>`<a onclick="toast('Abre: ${l}')"><img src="${T+f}" alt="${l}"></a>`).join('');
+
+function sc(b,d){const r=b.parentElement.querySelector('.rail');r.scrollBy({left:d*r.clientWidth*.8,behavior:'smooth'})}
+function fv(b,id){fav.has(id)?fav.delete(id):fav.add(id);document.querySelectorAll(`[onclick*="fv(this,'${id}')"]`).forEach(x=>{x.classList.toggle('on',fav.has(id));x.textContent=fav.has(id)?'♥':'♡'})}
+function op(id){document.getElementById(id).classList.add('on')}
+function cl(id){document.getElementById(id).classList.remove('on')}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
+function tg(id){document.getElementById(id).classList.toggle('on')}
+function mnav(v){document.getElementById('mnav').classList.toggle('on',!!v);document.getElementById('scrim').classList.toggle('on',!!v)}
+function closeSide(){mnav(0);document.getElementById('cart').classList.remove('on')}
+function openCart(){cl('pm');cl('qb');document.getElementById('cart').classList.add('on');document.getElementById('scrim').classList.add('on')}
+let tt;function toast(m,img){const n=document.getElementById('notif');n.innerHTML=(img?`<img src="${img}">`:'')+`<div>${m}</div>`;n.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>n.classList.remove('on'),2600)}
+
+// compra rapida (nativo)
+let qn=1;function qb(id){const p=by(id);qn=1;document.getElementById('qbin').innerHTML=`<button class="x" onclick="cl('qb')">×</button><div style="display:flex;gap:12px;align-items:center"><img src="${p.i}" style="width:70px;height:70px;object-fit:contain;border:1px solid var(--line);border-radius:5px"><div><div style="font-size:13px;text-transform:uppercase">${p.n}</div><b>${brl(p.p)}</b> <span style="font-size:12px;color:var(--muted)">Un</span></div></div><label>Modelo</label><span class="chip">Padrão</span><label>Quantidade:</label><div class="qtd"><button onclick="qn=Math.max(1,qn-1);this.nextElementSibling.textContent=qn">−</button><span>1</span><button onclick="qn++;this.previousElementSibling.textContent=qn">+</button></div><button class="btn" style="width:100%;margin-top:16px" onclick="add('${id}',qn);cl('qb')">Adicionar à sacola</button><p style="font-size:11px;color:var(--muted);margin-top:10px">Janela de compra rápida <span class="tag n">Nativo</span></p>`;op('qb')}
+function add(id,q=1,quiet){cart[id]=(cart[id]||0)+q;render();if(!quiet){const p=by(id);toast(`<b>${p.n.toUpperCase()}</b><br>${q} x ${brl(p.p)}<br><b>Produto adicionado com sucesso!</b>`,p.i)}}
+function render(){let sub=0,n=0;const e=Object.entries(cart);document.getElementById('its').innerHTML=(e.length?e.map(([id,q])=>{const p=by(id);sub+=p.p*q;n+=q;return `<div class="it"><img src="${p.i}"><div>${p.n.toUpperCase()}<br><div class="q"><button onclick="qt('${id}',-1)">-</button><span>${q}</span><button onclick="qt('${id}',1)">+</button></div></div><div style="margin-left:auto;text-align:right"><button class="del" onclick="qt('${id}',-99)">🗑</button><br>${brl(p.p*q)}</div></div>`}).join(''):'<div style="text-align:center;padding:24px 0"><b style="font-size:17px">Seu carrinho está vazio</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Para adicionar produtos ao seu carrinho, busque pelo produto em nosso site e clique no botão “Comprar”.</p></div>')
+ +(()=>{const s=P.filter(x=>!cart[x.id]).slice(0,1)[0];return `<div class="sug"><b>Você também pode gostar</b><div class="s"><img src="${s.i}"><div style="flex:1">${s.n.toUpperCase()}<br><b>${brl(s.p)}</b></div><button class="btn" style="padding:8px 10px;font-size:11px" onclick="add('${s.id}',1)">Adicionar</button></div></div>`})();
+ if(!e.length)cjDesc=0;
+ document.getElementById('tot').textContent=brl(Math.max(0,sub-cjDesc))+(cjDesc?' (com Compre Junto)':'');document.getElementById('cb').textContent=n}
+function qt(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
+
+// pagina do produto + compre junto (nativo)
+function openP(id){const p=by(id);const ids=[id,...(CJ[id]||CJ.def).filter(x=>x!==id)].slice(0,3);
+ document.getElementById('pmin').innerHTML=`<button class="x" onclick="cl('pm')">×</button><div class="g"><div class="gal"><img src="${p.i}" alt=""></div><div>
+ <div class="bc">Início / ${/moissanite/.test(p.n)?'Moissanite':'Semijoias'} / ${p.n.split(' ')[0]}s</div><h1>${p.n}</h1><div class="ref">Ref.: ${id.toUpperCase()}</div>
+ <div class="pv">${brl(p.p)}</div><div class="pp">Em até 3x de ${brl(p.p/3)} sem juros</div>
+ <div class="cup">Aproveite o cupom na primeira compra: <b>RADHA10</b> <span class="tag n">Nativo</span></div>
+ <label style="font-size:13px">Quantidade:</label><div class="qtd" style="margin:6px 0 12px"><button onclick="qn=Math.max(1,qn-1);this.nextElementSibling.textContent=qn">−</button><span>1</span><button onclick="qn++;this.previousElementSibling.textContent=qn">+</button></div>
+ <button class="btn" style="width:100%" onclick="add('${id}',qn);cl('pm')">Adicionar à sacola</button>
+ <button class="btn" style="width:100%;margin-top:8px;background:#fff;color:#000;border:1px solid #000" onclick="fv(this,'${id}');this.textContent='♥ Adicionado à lista de desejos'">♡ Adicionar à lista de desejos</button>
+ <div class="desc"><b>${p.n.toUpperCase()}</b><br><br>Cuide de seus acessórios Radha com carinho. Após o uso, passe uma flanela seca e macia para remover resíduos e preservar seu brilho, guarde cada acessório separadamente, evitando atritos e possíveis danos.<br><br>Radha — o brilho que se reconhece.</div>
+ </div></div>
+ <div class="cj"><h2>Compre junto <span class="tag n">Nativo</span></h2><div class="cjr">${ids.map((c,k)=>{const q=by(c);return `${k?'<span class="plus">+</span>':''}<label class="cji"><input type="checkbox" checked ${k?'':'disabled'} data-id="${c}" onchange="cjc()"><img src="${q.i}"><span>${q.n}</span><b>${brl(q.p)}</b>${k?`<span class="d">${CJD}% de desconto</span>`:''}</label>`}).join('')}<div class="cjt" id="cjt"></div></div></div>`;
+ qn=1;op('pm');cjc()}
+function cjc(){const s=[...document.querySelectorAll('.cji input')];s.forEach(i=>i.closest('.cji').classList.toggle('off',!i.checked));const ids=s.filter(i=>i.checked).map(i=>i.dataset.id);const tot=ids.reduce((a,i)=>a+by(i).p,0);const d=ids.slice(1).reduce((a,i)=>a+by(i).p*CJD/100,0);
+ document.getElementById('cjt').innerHTML=`${d?`<span class="o">${brl(tot)}</span>`:''}<span class="n">${brl(tot-d)}</span>${d?`<small>Economize ${brl(d)} comprando junto</small>`:'<small style="color:var(--muted)">Marque outra peça para ganhar o desconto</small>'}<button class="btn" style="margin-top:8px" onclick="cja()">Comprar ${ids.length} ${ids.length>1?'itens':'item'}</button>`}
+function cja(){const ids=[...document.querySelectorAll('.cji input')].filter(i=>i.checked).map(i=>i.dataset.id);ids.forEach(i=>add(i,1,1));cjDesc+=ids.slice(1).reduce((a,i)=>a+by(i).p*CJD/100,0);render();openCart()}
+
+function popOk(){document.getElementById('popin').innerHTML='<h3>Cadastro feito! 🎉</h3><p style="font-size:13px">Use o cupom abaixo na sua primeira compra:</p><div class="cupom">RADHA10</div><button class="btn" onclick="cl(\'pop\')">Ir às compras</button><p style="font-size:11px;color:var(--muted)">Mensagem de finalização do app <span class="tag n">Nativo</span></p>'}
+
+const end=new Date();end.setDate(end.getDate()+3);end.setHours(23,59,59);
+setInterval(()=>{let s=Math.max(0,(end-new Date())/1000|0);const d=s/86400|0;s%=86400;document.getElementById('cd').textContent=`${d}d ${String(s/3600|0).padStart(2,'0')}h ${String((s%3600)/60|0).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`},1000);
+render();setTimeout(()=>op('pop'),2000);
+</script>
+</body>
+</html>
