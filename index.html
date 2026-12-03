@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(-
 .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}.dots i.on{background:#fff}
 /* miniaturas */
 .minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:22px 15px;max-width:1200px;margin:0 auto}
-.minis div{display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px}.minis b{font-size:22px;font-weight:400}
+.minis div{display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px}.minis b{display:grid;color:var(--salmon)}
 .minis small{display:block;color:var(--muted);font-size:12px}
 /* titulos */
 .sec{padding:30px 0 10px}
@@ -83,7 +83,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(-
 .news input{border:0;border-radius:5px;padding:11px;font:inherit}.news button{background:#fff;border:0;border-radius:5px;padding:0 26px}
 footer{padding:30px 0 10px;font-size:13px}
 .fc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
-footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:10px}footer a,footer li{display:block;margin:7px 0;list-style:none}
+footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:10px}footer a,footer li{display:flex;gap:8px;align-items:center;margin:7px 0;list-style:none}
 .pays{display:flex;gap:6px;flex-wrap:wrap}.pays span{border:1px solid var(--line);border-radius:4px;padding:3px 7px;font-size:11px;font-weight:600}
 .copy{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;text-align:center;font-size:11px;color:var(--muted)}
 .wpp{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:26px;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.2)}
@@ -231,18 +231,20 @@ footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:
  .cji{width:calc(50% - 22px)}.plus{display:none}.cjt{width:100%;margin:0}
  .card h3{font-size:12px}.card .btn{font-size:11px;padding:10px 6px}
 }
+.ib{display:grid;place-items:center}.ib svg,.wpp svg{display:block}.pill .mn .ic{display:grid;color:var(--salmon)}.b2b .ic{color:#fff}.tag{display:none!important}
+.hr.on svg,.btn.on svg{fill:currentColor}.card .hr.on{color:var(--salmon)}
 </style>
 </head>
-<body>
+<body class="tags-off">
 
 <div class="alerta"><span>Use o cupom RADHA10 e ganhe desconto na primeira compra • FRETE FIXO R$ 9,90 para o estado de SP • Use RADHA, seja RADHA! • Parcele em até 6x sem juros • Use o cupom RADHA10 e ganhe desconto na primeira compra • FRETE FIXO R$ 9,90 para o estado de SP</span></div>
 <div class="contador">Cupom <b>NATAL</b> válido por tempo limitado: <b id="cd">--</b> <span class="tag n">Nativo</span></div>
 
 <header>
  <div class="hrow">
-  <div class="l"><button class="ib burger" onclick="mnav(1)">☰</button><button class="ib" onclick="tg('busca')" aria-label="Buscar">⌕</button></div>
+  <div class="l"><button class="ib burger" onclick="mnav(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h11"/></svg></button><button class="ib" onclick="tg('busca')" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button></div>
   <a class="logo" href="#"><img src="https://radhajoias.bwimg.com.br/radhajoias/template/logo.png" alt="RADHA"></a>
-  <div class="r"><button class="ib" onclick="toast('Minha conta / login')">👤</button><button class="ib" onclick="toast('Lista de desejos: '+fav.size+' item(ns)')">♡</button><button class="ib" onclick="openCart()">👜<span class="bd" id="cb">0</span></button></div>
+  <div class="r"><button class="ib" onclick="toast('Minha conta / login')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M4 21c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg></button><button class="ib" onclick="toast('Lista de desejos: '+fav.size+' item(ns)')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4 4.5 7.3 4.5c2 0 3.6 1.2 4.7 2.9 1.1-1.7 2.7-2.9 4.7-2.9 3.3 0 5.4 3.1 4.3 6.6-1.5 4.8-9 9.4-9 9.4Z"/></svg></button><button class="ib" onclick="openCart()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><span class="bd" id="cb">0</span></button></div>
  </div>
  <nav class="menu">
   <div><a href="#">Todas as categorias</a><div class="dd"><a>Semijoias</a><a>Prata 925</a><a>Moissanite</a><a>Acessórios</a><a>Coleções</a></div></div>
@@ -271,10 +273,10 @@ footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:
 <div class="hero" id="hero"></div>
 
 <div class="minis">
- <div><b>🚚</b><span>Frete fixo R$ 9,90<small>para o estado de SP</small></span></div>
- <div><b>💳</b><span>Até 6x sem juros<small>no cartão</small></span></div>
- <div><b>🎁</b><span>Cupom RADHA10<small>na primeira compra</small></span></div>
- <div><b>🔒</b><span>Compra segura<small>site protegido</small></span></div>
+ <div><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></b><span>Frete fixo R$ 9,90<small>para o estado de SP</small></span></div>
+ <div><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="1.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></b><span>Até 6x sem juros<small>no cartão</small></span></div>
+ <div><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17v3h-17zM5 12.5h14v8H5zM12 9.5v11"/><path d="M12 9.5S10.8 5 8.3 5C6.8 5 6.2 6.9 7.6 7.9 9 8.9 12 9.5 12 9.5Zm0 0s1.2-4.5 3.7-4.5c1.5 0 2.1 1.9.7 2.9-1.4 1-4.4 1.6-4.4 1.6Z"/></svg></b><span>Cupom RADHA10<small>na primeira compra</small></span></div>
+ <div><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></b><span>Compra segura<small>site protegido</small></span></div>
 </div>
 
 <div class="wrap">
@@ -303,8 +305,8 @@ footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:
  <section class="sec" style="padding-top:10px">
   <div class="tt"><h2>Venda Radha <span class="tag c">Código (custom.js)</span></h2><p>Para lojistas e revendedoras</p></div>
   <div class="b2b">
-   <a class="at" href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20comprar%20no%20atacado%20da%20Radha." target="_blank"><span class="ic">📦</span><div><h4>Compre no atacado</h4><p>Preços especiais para lojistas. Fale com a gente.</p></div><span class="go">FALAR NO WHATSAPP</span></a>
-   <a class="rv" href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20ser%20revendedora%20Radha." target="_blank"><span class="ic">✦</span><div><h4>Seja revendedora</h4><p>Venda Radha e tenha renda extra com joias.</p></div><span class="go">QUERO REVENDER</span></a>
+   <a class="at" href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20comprar%20no%20atacado%20da%20Radha." target="_blank"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M3.5 9.5c0 1.6 1.2 2.8 2.8 2.8s2.8-1.2 2.8-2.8c0 1.6 1.3 2.8 2.9 2.8s2.9-1.2 2.9-2.8c0 1.6 1.2 2.8 2.8 2.8s2.8-1.2 2.8-2.8M5 12.2v8.3h14v-8.3M10 20.5v-5h4v5"/></svg></span><div><h4>Compre no atacado</h4><p>Preços especiais para lojistas. Fale com a gente.</p></div><span class="go">FALAR NO WHATSAPP</span></a>
+   <a class="rv" href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20ser%20revendedora%20Radha." target="_blank"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11l3.5 5-9 11-9-11 3.5-5Z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></svg></span><div><h4>Seja revendedora</h4><p>Venda Radha e tenha renda extra com joias.</p></div><span class="go">QUERO REVENDER</span></a>
   </div>
  </section>
 </div>
@@ -318,15 +320,15 @@ footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:
 <footer><div class="wrap">
  <div class="fc">
   <div><h4>Institucional</h4><a>Quem Somos</a><a>Compra Segura</a><a>Como Comprar</a><a>Política de Privacidade</a><a>Política de Entrega</a><a>Política de Trocas e Devoluções</a></div>
-  <div><h4>Contato</h4><li>☎ 19 99989-9057</li><li>✆ 19 99681-0280</li><li>✉ radha@radhajoias.com</li><li>🕘 Segunda a Sexta das 8:30 às 18h</li><h4 style="margin-top:14px">Siga-nos</h4><a>Instagram</a></div>
+  <div><h4>Contato</h4><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> 19 99989-9057</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 18.8 6.3 15A7.6 7.6 0 1 1 9 17.7l-3.8 1.1Z"/></svg> 19 99681-0280</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> radha@radhajoias.com</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Segunda a Sexta das 8:30 às 18h</li><h4 style="margin-top:14px">Siga-nos</h4><a>Instagram</a></div>
   <div><h4>Pague com</h4><div class="pays"><span>Mastercard</span><span>Visa</span><span>Elo</span><span>Amex</span><span>Pix</span></div><h4 style="margin-top:14px">Segurança</h4><span class="pays"><span>Google Safe Browsing</span></span></div>
  </div>
  <div class="copy">Copyright © 2026 - RADHA LTDA - Limeira - SP · Loja virtual criada com BW Commerce</div>
 </div></footer>
 
-<div class="pill" id="pill"><div class="mn"><a href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20comprar%20no%20atacado%20da%20Radha." target="_blank"><span class="ic">📦</span><span><b>Compre no atacado</b><small>Preços para lojistas</small></span></a><a href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20ser%20revendedora%20Radha." target="_blank"><span class="ic">✦</span><span><b>Seja revendedora</b><small>Renda extra com joias</small></span></a></div><button onclick="document.getElementById('pill').classList.toggle('on')"><i></i><span class="lb">Atacado &amp; Revenda</span></button><button class="cls" onclick="document.getElementById('pill').remove()" title="Fechar">×</button></div>
-<a class="wpp" onclick="toast('Abre o WhatsApp da Radha')">✆</a>
-<div class="fab"><button class="p" onclick="op('plan')">📋 PLANEJAMENTO</button><button class="s" onclick="op('pop')">Ver popup</button><button class="s" onclick="document.body.classList.toggle('tags-off')">Mostrar/ocultar etiquetas</button></div>
+<div class="pill" id="pill"><div class="mn"><a href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20comprar%20no%20atacado%20da%20Radha." target="_blank"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M3.5 9.5c0 1.6 1.2 2.8 2.8 2.8s2.8-1.2 2.8-2.8c0 1.6 1.3 2.8 2.9 2.8s2.9-1.2 2.9-2.8c0 1.6 1.2 2.8 2.8 2.8s2.8-1.2 2.8-2.8M5 12.2v8.3h14v-8.3M10 20.5v-5h4v5"/></svg></span><span><b>Compre no atacado</b><small>Preços para lojistas</small></span></a><a href="https://wa.me/5519996810280?text=Ol%C3%A1!%20Quero%20ser%20revendedora%20Radha." target="_blank"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11l3.5 5-9 11-9-11 3.5-5Z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></svg></span><span><b>Seja revendedora</b><small>Renda extra com joias</small></span></a></div><button onclick="document.getElementById('pill').classList.toggle('on')"><i></i><span class="lb">Atacado &amp; Revenda</span></button><button class="cls" onclick="document.getElementById('pill').remove()" title="Fechar">×</button></div>
+<a class="wpp" onclick="toast('Abre o WhatsApp da Radha')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 18.8 6.3 15A7.6 7.6 0 1 1 9 17.7l-3.8 1.1Z"/><path d="M9.6 9.2c.2-.6.6-.7 1-.7.3 0 .6.8.8 1.3.1.3-.4.8-.5 1 .5 1 1.3 1.8 2.3 2.3.2-.1.7-.6 1-.5.5.2 1.3.5 1.3.8 0 .4-.1.8-.7 1-1.6.6-5.4-2.6-5.2-5.2Z"/></svg></a>
+<div class="fab"><button class="p" onclick="op('plan')">Relatório</button><button class="s" onclick="op('pop')">Ver popup</button></div>
 
 <!-- popup (app Popup e Newsletter) -->
 <div class="ov" id="pop"><div class="pop">
@@ -349,7 +351,7 @@ footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:
 <!-- planejamento -->
 <div class="ov" id="plan"><div class="plan">
  <button class="x" onclick="cl('plan')">×</button>
- <h2>Novo site Radha: planejamento</h2>
+ <h2>Relatório da proposta</h2>
  <p>Uma proposta inspirada no site da Cuff, mantendo o visual que a Radha já tem hoje, só que mais moderno e fácil de comprar. Tudo funciona no sistema que a loja já usa.</p>
  <h3>Como vai ficar</h3>
  <ul>
@@ -417,7 +419,7 @@ let hi=0;function hs(d,k){const s=[...document.querySelectorAll('#hero .sl')],t=
 hs(0,0);setInterval(()=>hs(1),5000);
 
 // cards (estilo BW Prime)
-function card(p,off){const b=P[(P.indexOf(p)+7)%P.length];return `<div class="card"><div class="ph" onclick="openP('${p.id}')"><img class="a has2" src="${p.i}" alt=""><img class="b" src="${b.i}" alt=""><button class="hr ${fav.has(p.id)?'on':''}" onclick="event.stopPropagation();fv(this,'${p.id}')">${fav.has(p.id)?'♥':'♡'}</button></div><h3 onclick="openP('${p.id}')">${p.n}</h3><div class="pr">${off?`<s>${brl(p.p*1.2)}</s>`:''}${brl(p.p)}</div><div class="pc">Em até 3x de ${brl(p.p/3)}</div><button class="btn" onclick="qb('${p.id}')">Adicionar à sacola</button></div>`}
+function card(p,off){const b=P[(P.indexOf(p)+7)%P.length];return `<div class="card"><div class="ph" onclick="openP('${p.id}')"><img class="a has2" src="${p.i}" alt=""><img class="b" src="${b.i}" alt=""><button class="hr ${fav.has(p.id)?'on':''}" onclick="event.stopPropagation();fv(this,'${p.id}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4 4.5 7.3 4.5c2 0 3.6 1.2 4.7 2.9 1.1-1.7 2.7-2.9 4.7-2.9 3.3 0 5.4 3.1 4.3 6.6-1.5 4.8-9 9.4-9 9.4Z"/></svg></button></div><h3 onclick="openP('${p.id}')">${p.n}</h3><div class="pr">${off?`<s>${brl(p.p*1.2)}</s>`:''}${brl(p.p)}</div><div class="pc">Em até 3x de ${brl(p.p/3)}</div><button class="btn" onclick="qb('${p.id}')">Adicionar à sacola</button></div>`}
 const fill=(id,ids,off)=>document.getElementById(id).innerHTML=ids.map(i=>card(by(i),off)).join('');
 fill('r-paloma',['p1','p10','p3','p6','p8','p2','p17']);
 const AB={new:['p11','p12','p21','p13','p14','p19','p20'],best:['p20','p15','p16','p18','p1','p3','p7'],off:['p17','p6','p8','p5','p9','p4']};
@@ -430,7 +432,7 @@ document.getElementById('mosaico').innerHTML=[['1-17956074727596.png','Anéis','
 document.getElementById('tend').innerHTML=[['moissanites-17882837185122.png','Moissanite'],['best-sellers-17882840565377.png','Best Sellers'],['cla--ssicas-17882838430756.png','Clássicas'],['fashion-17882838839992.png','Fashion'],['prata-925-17882840857224.png','Prata 925']].map(([f,l])=>`<a onclick="toast('Abre: ${l}')"><img src="${T+f}" alt="${l}"></a>`).join('');
 
 function sc(b,d){const r=b.parentElement.querySelector('.rail');r.scrollBy({left:d*r.clientWidth*.8,behavior:'smooth'})}
-function fv(b,id){fav.has(id)?fav.delete(id):fav.add(id);document.querySelectorAll(`[onclick*="fv(this,'${id}')"]`).forEach(x=>{x.classList.toggle('on',fav.has(id));x.textContent=fav.has(id)?'♥':'♡'})}
+function fv(b,id){fav.has(id)?fav.delete(id):fav.add(id);document.querySelectorAll(`[onclick*="fv(this,'${id}')"]`).forEach(x=>x.classList.toggle('on',fav.has(id)))}
 function op(id){document.getElementById(id).classList.add('on')}
 function cl(id){document.getElementById(id).classList.remove('on')}
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
@@ -443,7 +445,7 @@ let tt;function toast(m,img){const n=document.getElementById('notif');n.innerHTM
 // compra rapida (nativo)
 let qn=1;function qb(id){const p=by(id);qn=1;document.getElementById('qbin').innerHTML=`<button class="x" onclick="cl('qb')">×</button><div style="display:flex;gap:12px;align-items:center"><img src="${p.i}" style="width:70px;height:70px;object-fit:contain;border:1px solid var(--line);border-radius:5px"><div><div style="font-size:13px;text-transform:uppercase">${p.n}</div><b>${brl(p.p)}</b> <span style="font-size:12px;color:var(--muted)">Un</span></div></div><label>Modelo</label><span class="chip">Padrão</span><label>Quantidade:</label><div class="qtd"><button onclick="qn=Math.max(1,qn-1);this.nextElementSibling.textContent=qn">−</button><span>1</span><button onclick="qn++;this.previousElementSibling.textContent=qn">+</button></div><button class="btn" style="width:100%;margin-top:16px" onclick="add('${id}',qn);cl('qb')">Adicionar à sacola</button><p style="font-size:11px;color:var(--muted);margin-top:10px">Janela de compra rápida <span class="tag n">Nativo</span></p>`;op('qb')}
 function add(id,q=1,quiet){cart[id]=(cart[id]||0)+q;render();if(!quiet){const p=by(id);toast(`<b>${p.n.toUpperCase()}</b><br>${q} x ${brl(p.p)}<br><b>Produto adicionado com sucesso!</b>`,p.i)}}
-function render(){let sub=0,n=0;const e=Object.entries(cart);document.getElementById('its').innerHTML=(e.length?e.map(([id,q])=>{const p=by(id);sub+=p.p*q;n+=q;return `<div class="it"><img src="${p.i}"><div>${p.n.toUpperCase()}<br><div class="q"><button onclick="qt('${id}',-1)">-</button><span>${q}</span><button onclick="qt('${id}',1)">+</button></div></div><div style="margin-left:auto;text-align:right"><button class="del" onclick="qt('${id}',-99)">🗑</button><br>${brl(p.p*q)}</div></div>`}).join(''):'<div style="text-align:center;padding:24px 0"><b style="font-size:17px">Seu carrinho está vazio</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Para adicionar produtos ao seu carrinho, busque pelo produto em nosso site e clique no botão “Comprar”.</p></div>')
+function render(){let sub=0,n=0;const e=Object.entries(cart);document.getElementById('its').innerHTML=(e.length?e.map(([id,q])=>{const p=by(id);sub+=p.p*q;n+=q;return `<div class="it"><img src="${p.i}"><div>${p.n.toUpperCase()}<br><div class="q"><button onclick="qt('${id}',-1)">-</button><span>${q}</span><button onclick="qt('${id}',1)">+</button></div></div><div style="margin-left:auto;text-align:right"><button class="del" onclick="qt('${id}',-99)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/></svg></button><br>${brl(p.p*q)}</div></div>`}).join(''):'<div style="text-align:center;padding:24px 0"><b style="font-size:17px">Seu carrinho está vazio</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Para adicionar produtos ao seu carrinho, busque pelo produto em nosso site e clique no botão “Comprar”.</p></div>')
  +(()=>{const s=P.filter(x=>!cart[x.id]).slice(0,1)[0];return `<div class="sug"><b>Você também pode gostar</b><div class="s"><img src="${s.i}"><div style="flex:1">${s.n.toUpperCase()}<br><b>${brl(s.p)}</b></div><button class="btn" style="padding:8px 10px;font-size:11px" onclick="add('${s.id}',1)">Adicionar</button></div></div>`})();
  if(!e.length)cjDesc=0;
  document.getElementById('tot').textContent=brl(Math.max(0,sub-cjDesc))+(cjDesc?' (com Compre Junto)':'');document.getElementById('cb').textContent=n}
@@ -457,7 +459,7 @@ function openP(id){const p=by(id);const ids=[id,...(CJ[id]||CJ.def).filter(x=>x!
  <div class="cup">Aproveite o cupom na primeira compra: <b>RADHA10</b> <span class="tag n">Nativo</span></div>
  <label style="font-size:13px">Quantidade:</label><div class="qtd" style="margin:6px 0 12px"><button onclick="qn=Math.max(1,qn-1);this.nextElementSibling.textContent=qn">−</button><span>1</span><button onclick="qn++;this.previousElementSibling.textContent=qn">+</button></div>
  <button class="btn" style="width:100%" onclick="add('${id}',qn);cl('pm')">Adicionar à sacola</button>
- <button class="btn" style="width:100%;margin-top:8px;background:#fff;color:#000;border:1px solid #000" onclick="fv(this,'${id}');this.textContent='♥ Adicionado à lista de desejos'">♡ Adicionar à lista de desejos</button>
+ <button class="btn" style="width:100%;margin-top:8px;background:#fff;color:#000;border:1px solid #000" onclick="fv(this,'${id}');this.lastChild.textContent=' Adicionado à lista de desejos'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9-9.4C1.9 7.6 4 4.5 7.3 4.5c2 0 3.6 1.2 4.7 2.9 1.1-1.7 2.7-2.9 4.7-2.9 3.3 0 5.4 3.1 4.3 6.6-1.5 4.8-9 9.4-9 9.4Z"/></svg> Adicionar à lista de desejos</button>
  <div class="desc"><b>${p.n.toUpperCase()}</b><br><br>Cuide de seus acessórios Radha com carinho. Após o uso, passe uma flanela seca e macia para remover resíduos e preservar seu brilho, guarde cada acessório separadamente, evitando atritos e possíveis danos.<br><br>Radha — o brilho que se reconhece.</div>
  </div></div>
  <div class="cj"><h2>Compre junto <span class="tag n">Nativo</span></h2><div class="cjr">${ids.map((c,k)=>{const q=by(c);return `${k?'<span class="plus">+</span>':''}<label class="cji"><input type="checkbox" checked ${k?'':'disabled'} data-id="${c}" onchange="cjc()"><img src="${q.i}"><span>${q.n}</span><b>${brl(q.p)}</b>${k?`<span class="d">${CJD}% de desconto</span>`:''}</label>`}).join('')}<div class="cjt" id="cjt"></div></div></div>`;
@@ -466,7 +468,7 @@ function cjc(){const s=[...document.querySelectorAll('.cji input')];s.forEach(i=
  document.getElementById('cjt').innerHTML=`${d?`<span class="o">${brl(tot)}</span>`:''}<span class="n">${brl(tot-d)}</span>${d?`<small>Economize ${brl(d)} comprando junto</small>`:'<small style="color:var(--muted)">Marque outra peça para ganhar o desconto</small>'}<button class="btn" style="margin-top:8px" onclick="cja()">Comprar ${ids.length} ${ids.length>1?'itens':'item'}</button>`}
 function cja(){const ids=[...document.querySelectorAll('.cji input')].filter(i=>i.checked).map(i=>i.dataset.id);ids.forEach(i=>add(i,1,1));cjDesc+=ids.slice(1).reduce((a,i)=>a+by(i).p*CJD/100,0);render();openCart()}
 
-function popOk(){document.getElementById('popin').innerHTML='<h3>Cadastro feito! 🎉</h3><p style="font-size:13px">Use o cupom abaixo na sua primeira compra:</p><div class="cupom">RADHA10</div><button class="btn" onclick="cl(\'pop\')">Ir às compras</button><p style="font-size:11px;color:var(--muted)">Mensagem de finalização do app <span class="tag n">Nativo</span></p>'}
+function popOk(){document.getElementById('popin').innerHTML='<h3>Cadastro feito!</h3><p style="font-size:13px">Use o cupom abaixo na sua primeira compra:</p><div class="cupom">RADHA10</div><button class="btn" onclick="cl(\'pop\')">Ir às compras</button><p style="font-size:11px;color:var(--muted)">Mensagem de finalização do app <span class="tag n">Nativo</span></p>'}
 
 const end=new Date();end.setDate(end.getDate()+3);end.setHours(23,59,59);
 setInterval(()=>{let s=Math.max(0,(end-new Date())/1000|0);const d=s/86400|0;s%=86400;document.getElementById('cd').textContent=`${d}d ${String(s/3600|0).padStart(2,'0')}h ${String((s%3600)/60|0).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`},1000);
