@@ -259,6 +259,7 @@ header{transition:box-shadow .3s}header.sombra{box-shadow:0 6px 18px -10px rgba(
 #abas button[data-t="off"]{border-color:#d1121f;color:#d1121f;font-weight:700}#abas button[data-t="off"].on{background:#d1121f;color:#fff}
 
 /* refinamento v2 */
+html,body{overflow-x:clip}
 .pal-bloco{display:grid;grid-template-columns:minmax(260px,32%) 1fr;gap:18px;align-items:stretch}
 .pal-bloco .rail{grid-auto-columns:calc((100% - 30px)/3)}
 .pal-foto{position:relative;border-radius:5px;overflow:hidden;cursor:pointer;min-height:100%;background:#7a0f1a}
@@ -267,7 +268,7 @@ header{transition:box-shadow .3s}header.sombra{box-shadow:0 6px 18px -10px rgba(
 .pal-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(60,6,12,.78))}
 .pal-foto span{position:absolute;left:22px;right:22px;bottom:22px;z-index:1;color:#fff;font-size:26px;font-weight:300;letter-spacing:1px;line-height:1.15}
 .pal-foto small{display:block;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;opacity:.85}
-.pal-foto em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:14px;border-bottom:1px solid #fff;padding-bottom:3px}
+.pal-foto em{display:block;width:max-content;font-style:normal;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-top:14px;border-bottom:1px solid #fff;padding-bottom:3px}
 .tt p{letter-spacing:.3px}
 section.sec:has(#abas){background:#faf6f4;margin:24px calc(50% - 50vw) 0;padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%);padding-bottom:36px}
 .dots i{width:22px;height:3px;border-radius:2px}
