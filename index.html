@@ -350,53 +350,44 @@ footer h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:
 <div class="ov" id="plan"><div class="plan">
  <button class="x" onclick="cl('plan')">×</button>
  <h2>Novo site Radha: planejamento</h2>
- <p style="color:var(--muted)">Prévia feita com o visual do tema BW Prime que já está no ar na Radha (mesma fonte, cores, cards, botões, carrinho e rodapé). Cada item foi conferido no painel da BW ou testado no site.<br><span class="tag n">Nativo</span> = configura no painel &nbsp; <span class="tag c">Código</span> = CSS/JS no tema, como o carrossel da Paloma</p>
- <h3>Home</h3>
- <table>
-  <tr><th>Item</th><th>Onde/como na BW</th><th>Tipo</th></tr>
-  <tr><td>Faixa rolando no topo</td><td>Layout › Alerta (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Faixa de cupom com contador</td><td>Layout › Cupom com Contador (data e hora final)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Popup de boas-vindas com cadastro e cupom</td><td>Aplicativos › Popup e Newsletter (imagem, nome/e-mail/telefone, tempo para abrir, mensagem final com o cupom)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Menu com submenus</td><td>Categorias + Layout › Menu de Categorias</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Banner rotativo (PC 1920×600 e celular 768×960)</td><td>Marketing › Banners (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Ícones de vantagens</td><td>Layout › Miniaturas (até 5)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Carrossel Coleção Paloma</td><td>custom.js (já no ar)</td><td><span class="tag c">Código</span></td></tr>
-  <tr><td>Mosaico de categorias clicável</td><td>Layout › Categorias em Destaque (já no ar em carrossel) + CSS mosaico, <b>testado no site</b></td><td><span class="tag n">Nativo</span><span class="tag c">CSS</span></td></tr>
-  <tr><td>Novidades / Mais vendidos / Ofertas</td><td>Layout › Produtos (blocos nativos)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Abas para trocar entre os blocos</td><td>JS no tema, <b>testado no site</b></td><td><span class="tag c">Código</span></td></tr>
-  <tr><td>Blocos de estilo (Moissanites, Best Sellers…)</td><td>Layout › Tendências (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Menu Paloma Bernardi com Semijoias e Moissanite separados por tipo (Anéis, Brincos…)</td><td>Categorias (já existem: colecao-paloma/semijoias/aneis etc.) + Menu de Categorias</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Bloco “Compre no atacado” e “Seja revendedora” na home</td><td>custom.js, abrindo o WhatsApp da Radha com mensagem pronta</td><td><span class="tag c">Código</span></td></tr>
-  <tr><td>Botão flutuante “Atacado &amp; Revenda” (pequeno, abre as 2 opções, pode ser fechado)</td><td>custom.js, ao lado do botão de WhatsApp que já existe</td><td><span class="tag c">Código</span></td></tr>
-  <tr><td>Grupo VIP e rodapé</td><td>Layout › Newsletter / Rodapé (já no ar)</td><td><span class="tag n">Nativo</span></td></tr>
- </table>
- <h3>Produto e carrinho</h3>
- <table>
-  <tr><th>Item</th><th>Onde/como na BW</th><th>Tipo</th></tr>
-  <tr><td>Botão “Adicionar à sacola” no card + janela de compra rápida</td><td>Preferências › Produto (já ativo)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Trocar a foto ao passar o mouse / deslizar no celular</td><td>Preferências › Produto (ativar)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Aviso “Produto adicionado com sucesso”</td><td>Preferências › Carrinho (já ativo)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Carrinho lateral com “Você também pode gostar”, CEP e cupom</td><td>Minicarrinho do tema (já ativo)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Compre Junto com desconto</td><td>Cadastro do produto › Comprar Junto (peças + desconto de cada uma); Preferências › Compre Junto (já marcado, esconder esgotados)</td><td><span class="tag n">Nativo</span></td></tr>
-  <tr><td>Faixa de cupom na página do produto</td><td>Layout › Página do Produto</td><td><span class="tag n">Nativo</span></td></tr>
- </table>
- <h3>O que não entra (e o que dá para fazer)</h3>
- <ul>
-  <li><b>Vídeos estilo reels da Cuff:</b> o app Stories precisa de código extra e os vídeos expiram. → Vídeo do YouTube na página do produto e vídeo como banner.</li>
-  <li><b>Texto digitado sobre banners:</b> banner é imagem. → Texto na arte da designer.</li>
-  <li><b>Depoimentos:</b> o bloco existe, mas só com depoimentos reais de clientes. → Fica desligado até ter.</li>
-  <li><b>Visual 100% idêntico:</b> o tema tem espaçamentos próprios. → Esta prévia já usa os estilos reais do tema; diferenças ficam em detalhes.</li>
- </ul>
- <h3>Ordem de execução</h3>
- <ol>
-  <li>Definir as 5 categorias do mosaico, o cupom/data do contador e os produtos do Compre Junto.</li>
-  <li>Configurar popup, contador, miniaturas e preferências de produto.</li>
-  <li>Aplicar o CSS do mosaico e o JS das abas.</li>
-  <li>Cadastrar o Compre Junto nos produtos principais.</li>
-  <li>Testar no computador e no celular.</li>
- </ol>
-</div></div>
+ <p style="color:var(--muted)">Proposta inspirada na Cuff, montada sobre o visual que o site da Radha já tem hoje (tema BW Prime). A ideia é deixar a loja mais moderna e fácil de comprar, sem mudar a identidade atual.</p>
 
+ <h3>Como a cliente vai navegar</h3>
+ <ul>
+  <li><b>Faixa de avisos</b> rolando no topo e faixa de cupom com contador.</li>
+  <li><b>Topo</b> com logo centralizado e menu; Paloma Bernardi em vermelho, com Semijoias e Moissanite separados por tipo de peça.</li>
+  <li><b>Banners</b> rotativos com versões para computador e celular.</li>
+  <li><b>Vantagens</b>: frete fixo SP, 6x sem juros, cupom e compra segura.</li>
+  <li><b>Coleção Paloma Bernardi</b> em carrossel.</li>
+  <li><b>Mosaico de categorias</b> com fotos de campanha, todo clicável.</li>
+  <li><b>Vitrines</b> com abas: Novidades, Mais vendidos e Ofertas.</li>
+  <li><b>Estilos</b> (Moissanite, Best Sellers, Clássicas, Fashion, Prata 925) lado a lado.</li>
+  <li><b>Atacado e revenda</b>: dois cartões e um botão discreto ao lado do WhatsApp.</li>
+  <li><b>Popup de cupom</b>, <b>Grupo VIP</b> e rodapé.</li>
+  <li><b>Produto</b>: compra rápida, sacola lateral com sugestões, Compre Junto com desconto.</li>
+ </ul>
+
+ <h3>Medidas de design</h3>
+ <table><tr><th>Cor</th><th>Código e uso</th></tr>
+  <tr><td><span style="display:inline-block;width:12px;height:12px;background:#121212;border:1px solid #ddd;vertical-align:middle;margin-right:6px"></span>Preto Radha</td><td>#121212 · textos e botões</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;background:#EF7767;border:1px solid #ddd;vertical-align:middle;margin-right:6px"></span>Salmão</td><td>#EF7767 · faixa de avisos e Grupo VIP</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;background:#D1121F;border:1px solid #ddd;vertical-align:middle;margin-right:6px"></span>Vermelho</td><td>#D1121F · Paloma Bernardi no menu</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;background:#6F6F6F;border:1px solid #ddd;vertical-align:middle;margin-right:6px"></span>Cinza</td><td>#6F6F6F · textos de apoio</td></tr><tr><td><span style="display:inline-block;width:12px;height:12px;background:#E8E8E8;border:1px solid #ddd;vertical-align:middle;margin-right:6px"></span>Borda</td><td>#E8E8E8 · bordas dos cards</td></tr>
+ </table>
+ <table style="margin-top:12px"><tr><th>Tipografia</th><th>Medida</th></tr>
+  <tr><td>Fonte</td><td>Roboto (a mesma do site atual)</td></tr><tr><td>Títulos de seção</td><td>16,8 px, peso 600, caixa alta</td></tr><tr><td>Texto</td><td>14 px</td></tr><tr><td>Nome do produto</td><td>13 px</td></tr><tr><td>Preço</td><td>15 px, negrito</td></tr><tr><td>Parcelamento e legendas</td><td>12 px</td></tr>
+ </table>
+ <table style="margin-top:12px"><tr><th>Grade e formas</th><th>Medida</th></tr>
+  <tr><td>Largura do conteúdo</td><td>1200 px, centralizado</td></tr><tr><td>Vitrines</td><td>4 produtos por linha no computador, 2 no celular; 15 px entre cards</td></tr><tr><td>Mosaico</td><td>1 quadrado grande + 4 menores, 14 px entre eles; no celular o grande fica em cima</td></tr><tr><td>Estilos</td><td>5 lado a lado no computador; no celular deslizam</td></tr><tr><td>Cards</td><td>borda de 1 px, cantos de 5 px, foto quadrada com a peça inteira</td></tr><tr><td>Botões</td><td>preto, cantos de 5 px, 13 px de texto em caixa alta</td></tr><tr><td>Topo</td><td>logo de 30 px (24 px no celular)</td></tr>
+ </table>
+ <table style="margin-top:12px"><tr><th>Imagens</th><th>Tamanho</th></tr>
+  <tr><td>Banner computador</td><td>1920 × 600 px</td></tr><tr><td>Banner celular</td><td>768 × 960 px</td></tr><tr><td>Mosaico de categorias</td><td>800 × 800 px</td></tr><tr><td>Estilos</td><td>550 × 750 px</td></tr><tr><td>Produtos</td><td>800 × 800 px ou maior, fundo branco</td></tr>
+ </table>
+
+ <h3>Compatibilidade com o sistema da loja</h3>
+ <p style="font-size:12px"><span class="tag n">Nativo</span> já existe no sistema &nbsp; <span class="tag c">Código</span> personalização no tema</p>
+ <table>
+  <tr><th>Item</th><th>Tipo</th></tr>
+  <tr><td>Faixa de avisos e faixa de cupom com contador</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Popup com cadastro e cupom (app gratuito)</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Menu com Paloma Bernardi por tipo; vermelho no destaque</td><td><span class="tag n">Nativo</span><span class="tag c">Código</span></td></tr><tr><td>Banners computador e celular</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Ícones de vantagens</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Carrossel Coleção Paloma</td><td><span class="tag c">Código</span> (já no ar)</td></tr><tr><td>Mosaico de categorias clicável</td><td><span class="tag n">Nativo</span><span class="tag c">Código</span> (testado no site)</td></tr><tr><td>Vitrines Novidades, Mais vendidos e Ofertas</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Abas entre vitrines</td><td><span class="tag c">Código</span> (testado no site)</td></tr><tr><td>Estilos lado a lado</td><td><span class="tag n">Nativo</span><span class="tag c">Código</span></td></tr><tr><td>Atacado e revenda pelo WhatsApp</td><td><span class="tag c">Código</span></td></tr><tr><td>Grupo VIP e rodapé</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Compra rápida, aviso de produto adicionado, sacola lateral</td><td><span class="tag n">Nativo</span> (já ativo)</td></tr><tr><td>Troca de foto ao passar o mouse</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Compre Junto com desconto</td><td><span class="tag n">Nativo</span></td></tr><tr><td>Faixa de cupom no produto</td><td><span class="tag n">Nativo</span></td></tr>
+ </table>
+</div></div>
 <div class="cart" id="cart">
  <div class="hd">Meu Carrinho <span class="tag n">Nativo</span><button class="x" style="top:6px" onclick="closeSide()">×</button></div>
  <div class="its" id="its"></div>
