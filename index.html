@@ -256,7 +256,7 @@ header{transition:box-shadow .3s}header.sombra{box-shadow:0 6px 18px -10px rgba(
 .infos svg{color:var(--salmon)}.infos b{color:var(--ink);font-size:12px}
 .news{margin-top:48px}
 @media(max-width:860px){.minis div+div{border-left:0}.infos{grid-template-columns:1fr}.sec{padding:32px 0 10px}}
-.faixas{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-4px 0 18px}.faixas a{border:1px solid var(--ink);border-radius:20px;padding:7px 15px;font-size:12px;cursor:pointer}.faixas a:first-child{background:var(--salmon);border-color:var(--salmon);color:#fff}.faixas a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+#abas button[data-t="off"]{border-color:#d1121f;color:#d1121f;font-weight:700}#abas button[data-t="off"].on{background:#d1121f;color:#fff}
 </style>
 </head>
 <body class="tags-off">
@@ -310,7 +310,7 @@ header{transition:box-shadow .3s}header.sombra{box-shadow:0 6px 18px -10px rgba(
   <a class="btn vm" href="#">Ver mais</a>
  </section>
  <section class="sec">
-  <div class="tt"><h2>Tem Radha para todo presente</h2><p>Peças a partir de R$ 49,90, das delicadas às de impacto</p></div><div class="faixas"><a onclick="toast('Abre as peças até R$ 99,80')">Até R$ 99,80</a><a onclick="toast('Abre as peças até R$ 199,80')">Até R$ 199,80</a><a onclick="toast('Abre as peças até R$ 499,80')">Até R$ 499,80</a></div><div class="abas" id="abas"><button data-t="off" class="on">Ofertas</button><button data-t="new">Novidades</button><button data-t="best">Mais vendidos</button></div>
+  <div class="abas" id="abas"><button data-t="off" class="on">Ofertas</button><button data-t="new">Novidades</button><button data-t="best">Mais vendidos</button></div>
   <div class="tt" style="margin-top:-6px"><p><span class="tag n">Blocos nativos</span><span class="tag c">abas: código</span></p></div>
   <div class="rw"><button class="ar l" onclick="sc(this,-1)">‹</button><div class="rail" id="r-abas"></div><button class="ar r" onclick="sc(this,1)">›</button></div>
   <a class="btn vm" href="#">Ver mais</a>
@@ -383,7 +383,7 @@ header{transition:box-shadow .3s}header.sombra{box-shadow:0 6px 18px -10px rgba(
  <ul>
   <li><b>Início:</b> banners da campanha, Coleção Paloma em carrossel, categorias em mosaico com fotos, vitrines de novidades e mais vendidos e os estilos lado a lado, e o banner da coleção Nuances.</li>
   <li><b>Menu:</b> Paloma Bernardi em vermelho, separada por Semijoias e Moissanite e por tipo de peça.</li>
-  <li><b>Ofertas em destaque:</b> logo depois da Coleção Paloma, com as peças mais em conta primeiro (a partir de R$ 49,90) e atalhos por faixa de preço.</li>
+  <li><b>Ofertas em destaque:</b> logo depois da Coleção Paloma, a vitrine abre em Ofertas, com as peças mais em conta primeiro (a partir de R$ 49,90).</li>
   <li><b>Vitrines:</b> selos como Paloma Bernardi, Novo e Oferta nas peças, e aviso de últimas unidades.</li>
   <li><b>Compra:</b> botão de adicionar direto na vitrine, sacola que abre de lado e peças para comprar junto com desconto.</li>
   <li><b>Produto:</b> aviso de entrega antes do Natal e cartões de compra segura, troca e frete perto do botão de compra.</li>
