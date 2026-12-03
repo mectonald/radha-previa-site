@@ -442,9 +442,9 @@ const CJ={p11:['p15','p18'],p14:['p16','p18'],p1:['p3','p6'],p10:['p15','p7'],p2
 const CJD=10;
 
 // banner
-const B=IMG+'banners/';
-const SL=[['image-1796145207.4751.jpg','image-1796145248.4338.jpg'],['bannersite-frete-fixo-desktop-1920x600-jpg-1795024372.2932.jpeg','banner-frete-fixo-mobile-vertical-768x960-jpg-1795024394.3166.jpeg'],['bannersite-nuances1920-600-jpg-1794317467.2675.jpeg','bannermobile-nuances768-960-jpg-1794317481.859.jpeg']];
-document.getElementById('hero').innerHTML=SL.map((s,i)=>`<picture class="sl"><source media="(max-width:860px)" srcset="${B+s[1]}"><img src="${B+s[0]}" alt=""></picture>`).join('')+'<button class="hb l" onclick="hs(-1)">‹</button><button class="hb r" onclick="hs(1)">›</button><div class="dots">'+SL.map((_,i)=>`<i onclick="hs(0,${i})"></i>`).join('')+'</div><span class="tag n" style="position:absolute;left:10px;top:10px">Nativo: Banners</span>';
+const B=IMG+'banners/';const u=f=>f[0]==='@'?f.slice(1):B+f;
+const SL=[['@img/banner-natal-desktop.jpg','@img/banner-natal-mobile.jpg'],['bannersite-frete-fixo-desktop-1920x600-jpg-1795024372.2932.jpeg','banner-frete-fixo-mobile-vertical-768x960-jpg-1795024394.3166.jpeg'],['bannersite-nuances1920-600-jpg-1794317467.2675.jpeg','bannermobile-nuances768-960-jpg-1794317481.859.jpeg']];
+document.getElementById('hero').innerHTML=SL.map((s,i)=>`<picture class="sl"><source media="(max-width:860px)" srcset="${u(s[1])}"><img src="${u(s[0])}" alt=""></picture>`).join('')+'<button class="hb l" onclick="hs(-1)">‹</button><button class="hb r" onclick="hs(1)">›</button><div class="dots">'+SL.map((_,i)=>`<i onclick="hs(0,${i})"></i>`).join('')+'</div><span class="tag n" style="position:absolute;left:10px;top:10px">Nativo: Banners</span>';
 let hi=0;function hs(d,k){const s=[...document.querySelectorAll('#hero .sl')],t=[...document.querySelectorAll('#hero .dots i')];hi=k!==undefined?k:(hi+d+s.length)%s.length;s.forEach((e,i)=>e.classList.toggle('on',i===hi));t.forEach((e,i)=>e.classList.toggle('on',i===hi))}
 hs(0,0);setInterval(()=>hs(1),5000);
 
